@@ -13,7 +13,6 @@ type Device struct {
 	ID       string `json:"id,omitempty" xorm:"id char(32) pk notnull"`              // 设备ID（char(32) 主键）
 	SN       string `json:"sn,omitempty" xorm:"sn varchar(128) unique"`              // 设备序列号（全局唯一；为空时不写该列存 NULL，允许多个设备不填 SN）
 	Name     string `json:"name,omitempty" xorm:"name varchar(128)"`                 // 设备名称
-	Secret   string `json:"secret,omitempty" xorm:"secret varchar(128)"`             // 一机一密（MQTT 连接密码 / API Key）
 	ModelID  string `json:"model_id,omitempty" xorm:"model_id char(32) index"`       // 物模型ID → Model(string)
 	LinkID   string `json:"link_id,omitempty" xorm:"link_id char(32) index"`         // 所属软网关链路ID → Link(string)
 	Address  string `json:"address,omitempty" xorm:"address varchar(255)"`           // 设备地址（从站号 编号 等）

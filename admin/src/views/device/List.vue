@@ -65,13 +65,6 @@
             <span class="mono">{{ row.sn || '-' }}</span>
           </template>
 
-          <template #secret="{ row }">
-            <div class="secret-cell">
-              <span class="mono">{{ row.secret ? row.secret.slice(0, 6) + '****' : '-' }}</span>
-              <el-button link type="primary" size="small" :disabled="!row.secret" @click.stop="copySecret(row)">复制</el-button>
-            </div>
-          </template>
-
           <template #location="{ row }">
             <span v-if="row.lat && row.lng" class="location mono">{{ row.lng.toFixed(4) }}, {{ row.lat.toFixed(4) }}</span>
             <span v-else class="muted">-</span>
@@ -156,7 +149,6 @@ const columns = [
   { prop: 'model_icon', label: '图标', width: 60, align: 'center', slot: 'icon', showOverflowTooltip: false },
   { prop: 'name', label: '设备名称', minWidth: 140 },
   { prop: 'sn', label: '设备 SN', minWidth: 160, slot: 'sn', showOverflowTooltip: false },
-  { label: '密钥', width: 180, slot: 'secret', showOverflowTooltip: false },
   { prop: 'model_name', label: '物模型', minWidth: 120 },
   { prop: 'group_name', label: '分组', minWidth: 100 },
   { label: '位置', width: 160, slot: 'location', showOverflowTooltip: false },
@@ -222,11 +214,6 @@ const handleDelete = async (row) => {
 
 const batchDeleteDevices = async (ids) => {
   await Promise.all(ids.map(id => deleteDevice(id).catch(() => null)))
-}
-
-const copySecret = (row) => {
-  if (!row.secret) return
-  navigator.clipboard.writeText(row.secret).then(() => ElMessage.success('密钥已复制'))
 }
 
 const handleGroupCheck = (checkedKeys) => {
@@ -324,9 +311,6 @@ onMounted(() => {
   }
 
   .mono { font-family: 'Consolas', 'Menlo', monospace; font-size: 12px; }
-  .secret-cell { display: flex; gap: 6px; align-items: center;
-    .el-button { padding: 0 4px; }
-  }
   .location { color: #606266; }
   .muted { color: #c0c4cc; }
 

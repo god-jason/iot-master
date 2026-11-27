@@ -18,6 +18,22 @@
         :router="true"
         class="sidebar-menu"
       >
+        <!-- 控制台 -->
+        <el-sub-menu index="console" class="menu-group">
+          <template #title>
+            <el-icon><Monitor /></el-icon>
+            <span>控制台</span>
+          </template>
+          <el-menu-item index="/dashboard">
+            <el-icon><DataAnalysis /></el-icon>
+            <span>控制台</span>
+          </el-menu-item>
+          <el-menu-item index="/screen">
+            <el-icon><FullScreen /></el-icon>
+            <span>数据大屏</span>
+          </el-menu-item>
+        </el-sub-menu>
+
         <!-- 设备 -->
         <el-sub-menu index="device" class="menu-group">
           <template #title>

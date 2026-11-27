@@ -283,7 +283,7 @@ func (h *DeviceHandler) Search(c *gin.Context) {
 }
 
 // Create 创建设备（直接在 device 记录上带归属字段）
-// 自动生成 ID + Secret（如果前端没传）
+// 自动生成 ID（如果前端没传）
 func (h *DeviceHandler) Create(c *gin.Context) {
 	var device types.Device
 	if err := c.ShouldBindJSON(&device); err != nil {
@@ -293,9 +293,6 @@ func (h *DeviceHandler) Create(c *gin.Context) {
 
 	if device.ID == "" {
 		device.ID = db.NewID()
-	}
-	if device.Secret == "" {
-		device.Secret = db.NewSecret()
 	}
 	// 自动生成 GeoHash（有经纬度就一定算，不管前端有没有传）
 	if device.Lat != 0 && device.Lng != 0 {

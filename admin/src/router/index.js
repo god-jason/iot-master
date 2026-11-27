@@ -27,6 +27,13 @@ const routes = [
     meta: { requiresAuth: false }
   },
   {
+    // 数据大屏：独立全屏页面（不套用后台 Layout）
+    path: '/screen',
+    name: 'DataScreen',
+    component: () => import('@/views/screen/Index.vue'),
+    meta: { requiresAuth: true }
+  },
+  {
     path: '/',
     component: () => import('@/views/Layout.vue'),
     meta: { requiresAuth: true },

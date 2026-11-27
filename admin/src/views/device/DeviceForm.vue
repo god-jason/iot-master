@@ -34,17 +34,6 @@
         </el-col>
       </el-row>
 
-      <!-- Secret（一机一密）— 创建时可改，编辑时只读 + 重置 -->
-      <el-form-item label="设备密钥">
-        <div class="secret-row">
-          <el-input v-model="form.secret" placeholder="自动生成，可手动指定" :readonly="isEdit" show-password />
-          <el-button v-if="!isEdit" @click="form.secret = newSecret()">随机生成</el-button>
-          <el-button v-else type="warning" @click="resetSecret">重置密钥</el-button>
-          <el-button @click="copySecret">复制</el-button>
-        </div>
-        <div class="form-hint">MQTT 连接密码 / API 密钥（一机一密）</div>
-      </el-form-item>
-
       <el-form-item label="接入方式">
         <el-radio-group v-model="form.link">
           <el-radio-button label="mqtt">MQTT 直连</el-radio-button>
@@ -105,7 +94,7 @@
 
 <script setup>
 import { ref, reactive, watch, computed } from 'vue'
-import { ElMessage, ElMessageBox } from 'element-plus'
+import { ElMessage } from 'element-plus'
 import { MapLocation } from '@element-plus/icons-vue'
 import MapPicker from '@/components/MapPicker.vue'
 import { searchGroups } from '@/api/group'
@@ -127,7 +116,7 @@ const modelList = ref([])
 const isEdit = computed(() => !!props.modelValue.id)
 
 const form = reactive({
-  name: '', sn: '', secret: '',
+  name: '', sn: '',
   model_id: '', group_id: null, link: 'mqtt',
   address: '', lat: 0, lng: 0, geo_hash: '',
 })
@@ -154,24 +143,6 @@ function encodeGeoHash(lat, lng, precision = 12) {
     if (bit === 4) { hash += BASE32[ch]; bit = 0; ch = 0 } else { bit++ }
   }
   return hash
-}
-
-function newSecret() {
-  // 32 字符随机 hex
-  const bytes = new Uint8Array(16)
-  crypto.getRandomValues(bytes)
-  return Array.from(bytes, b => b.toString(16).padStart(2, '0')).join('')
-}
-
-function resetSecret() {
-  ElMessageBox.confirm('确定重置设备密钥？重置后需要更新设备端的连接密码。', '提示', { type: 'warning' })
-    .then(() => { form.secret = newSecret(); ElMessage.success('密钥已重置，记得保存') })
-    .catch(() => {})
-}
-
-function copySecret() {
-  if (!form.secret) return
-  navigator.clipboard.writeText(form.secret).then(() => ElMessage.success('密钥已复制'))
 }
 
 function onMapConfirm(pos) {
@@ -217,7 +188,6 @@ watch(() => props.visible, (val) => {
     Object.assign(form, {
       name: v.name || '',
       sn: v.sn || '',
-      secret: v.secret || (isEdit.value ? '' : newSecret()),
       model_id: v.model_id || '',
       group_id: v.group_id || null,
       link: v.link || 'mqtt',
@@ -257,17 +227,6 @@ const handleSubmit = async () => {
 </script>
 
 <style lang="scss" scoped>
-.secret-row {
-  display: flex;
-  gap: 8px;
-  width: 100%;
-  :deep(.el-input) { flex: 1 }
-}
-.form-hint {
-  margin-top: 4px;
-  font-size: 12px;
-  color: #909399;
-}
 .location-row {
   display: flex;
   gap: 8px;
